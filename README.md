@@ -243,6 +243,12 @@ synchronous engine, so the event loop is never blocked.
 `metric` is `"cosine"` (default), `"l2sq"` / `"l2"`, or `"negdot"` / `"dot"`.
 See [Infino](https://github.com/infino-ai/infino) for engine internals.
 
+## Example
+
+[`examples/shopping-agent`](examples/shopping-agent) builds a LlamaIndex agent over
+100,000 Amazon beauty reviews and their catalog. It searches reviews with filters and
+uses SQL to group, join and count search results in one query.
+
 ## Development
 
 ```sh
