@@ -255,3 +255,18 @@ def test_unsupported_query_fields_raise(store, field, value):
 def test_empty_node_ids_in_a_query_are_unconstrained(store, seeded_nodes):
     store.add(seeded_nodes)
     assert len(store.query(_query(query_embedding=vec(0.1), node_ids=[])).nodes) == 3
+
+
+@pytest.mark.parametrize("mode", [VectorStoreQueryMode.TEXT_SEARCH, VectorStoreQueryMode.HYBRID])
+@pytest.mark.parametrize(
+    "query_str", ['"billing" dispute', "+billing -question", 'unbalanced "billing', "- billing +"]
+)
+def test_query_str_is_searched_as_plain_words(store, seeded_nodes, mode, query_str):
+    store.add(seeded_nodes)
+    result = store.query(_query(query_str=query_str, query_embedding=vec(0.3), mode=mode))
+    assert {"n2", "n4"} <= {n.node_id for n in result.nodes}
+
+
+def test_query_str_of_only_syntax_is_rejected(store):
+    with pytest.raises(ValueError, match="query_str is required"):
+        store.query(_query(query_str='"" + -', mode=VectorStoreQueryMode.TEXT_SEARCH))

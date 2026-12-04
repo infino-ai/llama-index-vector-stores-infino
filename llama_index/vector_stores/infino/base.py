@@ -459,9 +459,13 @@ def _require_embedding(query: VectorStoreQuery) -> list[float]:
 
 
 def _require_query_str(query: VectorStoreQuery, mode: str) -> str:
-    if not query.query_str:
+    # The engine reads quotes as a phrase and a leading + or - as must / must-not;
+    # a LlamaIndex query string is plain language, so search its words as given.
+    words = (query.query_str or "").replace('"', " ").split()
+    plain = " ".join(w for w in (w.lstrip("+-") for w in words) if w)
+    if not plain:
         raise ValueError(f"query.query_str is required for {mode}")
-    return query.query_str
+    return plain
 
 
 def _reject_filter_query(kwargs: dict[str, Any], mode: str) -> None:

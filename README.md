@@ -114,8 +114,9 @@ index.as_retriever(similarity_top_k=10, vector_store_query_mode="mmr",
                    vector_store_kwargs={"embed_model": embed_model})             # MMR
 ```
 
-`HYBRID` fuses BM25 and vector search with reciprocal-rank fusion in one
-engine call — no separate reranking round-trip. `MMR` re-embeds candidate
+`TEXT_SEARCH` and `HYBRID` search `query_str` as plain words: quotes and a
+leading `+` or `-` carry no query syntax. `HYBRID` fuses BM25 and vector search
+with reciprocal-rank fusion in one engine call — no separate reranking round-trip. `MMR` re-embeds candidate
 texts (Infino's vector column isn't projectable), so an `embed_model` must
 be passed via `vector_store_kwargs`.
 

@@ -1,5 +1,10 @@
 # CHANGELOG — llama-index-vector-stores-infino
 
+## [0.4.1]
+
+- `TEXT_SEARCH` and `HYBRID` search `query_str` as plain words. Quotes and a
+  leading `+` or `-` raised an error or changed the query's meaning.
+
 ## [0.4.0]
 
 - Requires `infino>=0.13,<0.14`; drops the `numpy` dependency.
