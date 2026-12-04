@@ -1,0 +1,7 @@
+llama-index-vector-stores-infino>=0.4.1
+llama-index-llms-anthropic
+llama-index-embeddings-huggingface
+sentence-transformers
+python-dotenv
+pandas
+jupyter
