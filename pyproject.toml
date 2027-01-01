@@ -33,13 +33,13 @@ classifiers = [
 ]
 dependencies = [
     "llama-index-core>=0.13,<0.15",
-    "infino>=0.13,<0.14",
+    "infino>=1.2,<2",
     "pyarrow>=14",
 ]
 
 [project.urls]
 Homepage = "https://infino.ai"
-Documentation = "https://docs.infino.ai"
+Documentation = "https://infino.ai/docs/integrations/llama-index"
 Repository = "https://github.com/infino-ai/llama-index-vector-stores-infino"
 Issues = "https://github.com/infino-ai/llama-index-vector-stores-infino/issues"
 Changelog = "https://github.com/infino-ai/llama-index-vector-stores-infino/releases"
